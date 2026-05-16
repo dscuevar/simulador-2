@@ -1,0 +1,101 @@
+  <!DOCTYPE html>
+  <html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <title>Sistema de Créditos</title>
+    <link rel="stylesheet" href="simulador_completo.css">
+
+  </head>
+  <body>
+
+    <header>
+      <h1>Sistema Básico de Créditos</h1>
+    </header>
+
+      <nav>
+        <button onclick="mostrarParametros();">Parámetros</button>
+        <button onclick="mostrarClientes();">Clientes</button>
+      </nav>
+
+  <section id="parametros">
+    <h2>Configurar Parámetros</h2>
+
+    <label>Tasa de interés:</label>
+    <input type="number" id="tasaInteres">
+    <span>%</span>
+
+    <br>
+    <button onclick="guardarTasa()">Guardar tasa</button>
+
+    <p id="mensajeTasa"></p>
+  </section>
+
+  <section id="clientes">
+    <h2>Registro de Clientes</h2>
+    <h3>Ingrese los datos solicitados</h3>
+
+    <input type="text" placeholder="Cédula" id="txtCedula">
+    <input type="text" placeholder="Nombre" id="txtNombre">
+    <input type="text" placeholder="Apellido" id="txtApellido">
+    <input type="number" placeholder="Ingresos" id="ingresos">
+    <input type="number" placeholder="Egresos" id="egresos">
+
+    <br>
+    <button onclick="guardarCliente();" >Guardar cliente</button>
+    <button onclick="limpiar();" >Limpiar</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Cédula</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Ingresos</th>
+          <th>Egresos</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaClientes">
+        <tr>
+            <td>1712345678</td>
+            <td>Juan</td>
+            <td>Pérez</td>
+            <td>1200</td>
+            <td>500</td>
+            <td>
+              <button onclick="actualizar(this);">Actualizar</button>
+              <button onclick="eliminarFila(this)">Eliminar</button>
+            </td>
+          </tr>
+          <tr>
+            <td>1723456789</td>
+            <td>María</td>
+            <td>Gómez</td>
+            <td>1500</td>
+            <td>600</td>
+            <td>
+              <button class="button" onclick="actualizar(this)">Actualizar</button>
+              <button onclick="eliminarFila(this)">Eliminar</button>
+            </td>
+          </tr>
+          <tr>
+            <td>1734567890</td>
+            <td>Carlos</td>
+            <td>Ramírez</td>
+            <td>900</td>
+            <td>350</td>
+            <td>
+              <button class="button" onclick="actualizar(this)">Actualizar</button>
+              <button onclick="eliminarFila(this)">Eliminar</button>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+
+
+  <script src="simulador_completo.js"></script>
+  <script src="utilitarios.js"></script>
+  </body>
+  </html>
