@@ -15,6 +15,8 @@
       <nav>
         <button onclick="mostrarParametros();">Parámetros</button>
         <button onclick="mostrarClientes();">Clientes</button>
+        <button onclick="mostrarCredito();">Solicitar crédito</button>
+
       </nav>
 
   <section id="parametros">
@@ -93,9 +95,37 @@
     </table>
   </section>
 
+  <section id="credito">
+    <h2>Solicitar Crédito</h2>
 
+  <input type="text" id="buscarCedulaCredito">
+  <button onclick="buscarClienteCredito()">Buscar cliente</button>
+
+  <div id="datosClienteCredito" class="card"></div>
+
+  <input type="number" id="montoCredito" placeholder="Monto solicitado">
+  <input type="number" id="plazoCredito" placeholder="Años Plazo">
+
+  <br>
+
+  <button onclick="calcularCredito()">Calcular crédito</button>
+
+  <div id="resultadoCredito"> 
+  <p id="capacidad">Capacidad de pago:</p>
+  <p id="total">Total a pagar:</p>
+  <p id="cuota">Cuota mensual:</p>
+  </div>
+
+  <button id="btnSolicitarCredito" onclick="aprobar()">
+    Solicitar crédito
+  </button>
+    <p id="resultado">Resultado del crédito:</p>
+
+  </section>
 
   <script src="simulador_completo.js"></script>
   <script src="utilitarios.js"></script>
-  </body>
+  <script src="funciones.js"></script>
+
+</body>
   </html>
