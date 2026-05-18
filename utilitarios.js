@@ -6,11 +6,11 @@ function recuperaraTexto(idComponente){
     return valorIngresado;
     }
     
-    function recuperarInt(idComponente){
+function recuperarInt(idComponente){
         let valorCaja=recuperaraTexto(idComponente);
         let valorEntero=parseInt(valorCaja);
         return valorEntero;
-    }
+}
     function recuperarFloat(idComponente){
         let valorCaja=recuperaraTexto(idComponente);
         let valorFlotante=parseFloat(valorCaja);
@@ -34,13 +34,3 @@ function recuperaraTexto(idComponente){
     
     }
 
-
-  let clientes = [];
-  let creditos = [];
-
-  let tasaInteres = 15;
-  let clienteSeleccionado = null;
-  let cuotaCalculada = 0;
-  let montoCalculado = 0;
-  let plazoCalculado = 0;
-  let creditoAprobado = false;

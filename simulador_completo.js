@@ -1,53 +1,63 @@
 
+let creditos = [
 
+    {
+        cedula: "1712345678",
+        nombre: "Juan",
+        apellido: "Pérez",
+        monto: 3000,
+        tasa: 15,
+        plazo: 12,
+        cuota: 287.50
+    },
 
+    {
+        cedula: "1723456789",
+        nombre: "María",
+        apellido: "Gómez",
+        monto: 5000,
+        tasa: 14,
+        plazo: 24,
+        cuota: 237.50
+    },
 
-function mostrarParametros(){
-    let componente = document.getElementById("parametros");
-    let componenteClientes = document.getElementById("clientes");
-    let componenteCredito = document.getElementById("credito");
-    let listaClass = componente.classList;
-    let listaClassClientes = componenteClientes.classList;
-    let listaClassCredito = componenteCredito.classList;
+    {
+        cedula: "1734567890",
+        nombre: "Carlos",
+        apellido: "Ramírez",
+        monto: 1500,
+        tasa: 16,
+        plazo: 6,
+        cuota: 290.00
+    }
 
-    
-    listaClass.add("activa");
-    listaClassClientes.remove("activa");
-    listaClassCredito.remove("activa")
+];
 
-    document.getElementById("tasaInteres").value = 15
+let encontrados = [];
+
+function mostrarSeccion(idSeccion){
+
+    document.getElementById("parametros")
+        .classList.remove("activa");
+
+    document.getElementById("clientes")
+        .classList.remove("activa");
+
+    document.getElementById("credito")
+        .classList.remove("activa");
+
+    document.getElementById("historial")
+        .classList.remove("activa");
+
+    document.getElementById(idSeccion)
+        .classList.add("activa");
+
+    if(idSeccion == "historial"){
+        pintarCreditos(creditos)
+    }
 
 }
 
-function mostrarClientes(){
-    let componente = document.getElementById("parametros");
-    let componenteClientes = document.getElementById("clientes");
-    let componenteCredito = document.getElementById("credito");
-    let listaClass = componente.classList;
-    let listaClassClientes = componenteClientes.classList;
-    let listaClassCredito = componenteCredito.classList;
-
-    
-    listaClass.remove("activa");
-    listaClassClientes.add("activa");
-    listaClassCredito.remove("activa")
-
-}
-
-function mostrarCredito(){
-    let componente = document.getElementById("parametros");
-    let componenteClientes = document.getElementById("clientes");
-    let componenteCredito = document.getElementById("credito");
-    let listaClass = componente.classList;
-    let listaClassClientes = componenteClientes.classList;
-    let listaClassCredito = componenteCredito.classList;
-
-    
-    listaClass.remove("activa");
-    listaClassClientes.remove("activa");
-    listaClassCredito.add("activa")
-
-}
 
 
 guardarTasa = function (){
@@ -196,9 +206,9 @@ function buscarClienteCredito(){
         <table>
         <thead>
             <tr>
-            <th>Cédula</th>
-            <th>Nombre</th>
-            <th>Apellido</th>
+            <th id="cedulaH">Cédula</th>
+            <th id="nombreH">Nombre</th>
+            <th id="apellidoH">Apellido</th>
             <th>Ingresos</th>
             <th>Egresos</th>
             </tr>
@@ -256,33 +266,6 @@ function calcularCredito() {
 
 }
 
-function aprobar(capacidad, cuota){
-    let ingresos = parseFloat(document.getElementById("ingresosCredito").textContent);
-    let egresos = parseFloat(document.getElementById("egresosCredito").textContent);
-    let monto = parseFloat(document.getElementById("montoCredito").value);
-    let plazo = parseFloat(document.getElementById("plazoCredito").value);
-    let tasa = parseFloat(document.getElementById("tasaInteres").value);
-
-    // Calcular disponible
-    let disponible = calcularDisponible(ingresos, egresos);
-    let aprobado = aprobarCredito(capacidad, cuota);
-
-    let result = "";
-
-    if(aprobado == false){
-
-        result = "Credito Aprobado";
-
-    } else {
-
-        result = "Credito No Aprobado";
-    }
-
-    document.getElementById("resultado").innerText =
-        'Resultado del crédito: ' + result;
-}
-
-
 function aprobar(){
 
     let ingresos =
@@ -326,13 +309,144 @@ function aprobar(){
 
         resultado.className = "aprobado";
 
+        document.getElementById("botonesAsignar").innerHTML = 
+        `   <button id="btnAsignarCredito" onclick="asignar()">
+            Asignar crédito
+            </button>
+        `
+
+        let credito = {
+
+            cedula: dato1,
+            nombre: dato2,
+            apellido: dato3,
+
+            monto: monto,
+            tasa: tasa,
+            plazo: plazo,
+            cuota: cuota
+
+        };
+
+        creditos.push(credito);
+
+
+
     } else {
 
         resultado.innerText =
             "Resultado del crédito: Crédito No Aprobado";
 
         resultado.className = "rechazado";
+        document.getElementById("botonesAsignar").innerHTML = ""
+
+        
     }
 
     
+}
+
+function pintarCreditos(arreglo){
+
+    let tabla =
+        document.getElementById("tablaCreditos");
+
+    tabla.innerHTML = "";
+
+    for(let i = 0; i < arreglo.length; i++){
+
+        let credito = arreglo[i];
+
+        tabla.innerHTML += `
+
+        <tr>
+
+            <td>${credito.cedula}</td>
+            <td>${credito.nombre}</td>
+            <td>${credito.apellido}</td>
+            <td>${credito.monto}</td>
+            <td>${credito.tasa} %</td>
+            <td>${credito.plazo} meses</td>
+            <td>${Number(credito.cuota).toFixed(2)}</td>
+
+            <td>
+                <button onclick="eliminarCredito(${i})">
+                    Eliminar
+                </button>
+            </td>
+
+        </tr>
+        `;
+    }
+}
+
+
+function buscarCreditos(cedula){
+
+    let encontrados = [];
+
+    for(let i = 0; i < creditos.length; i++){
+
+        if(creditos[i].cedula == cedula){
+
+            encontrados.push(creditos[i]);
+        }
+    }
+
+    return encontrados;
+}
+
+function buscarCreditosCliente(){
+
+    let cedula =
+        document.getElementById("buscarCedulaListado").value;
+
+    let encontrados =
+        buscarCreditos(cedula);
+
+    pintarCreditos(encontrados);
+}
+
+
+function asignarCredito(){
+
+    let cuota = parseFloat(
+        document.getElementById("cuota")
+            .textContent
+            .replace("Cuota mensual: ", "")
+    );
+
+    cuota = Number(cuota.toFixed(2));
+
+    let credito = {
+
+        cedula: dato1,
+        nombre: dato2,
+        apellido: dato3,
+
+        monto:
+            parseFloat(document.getElementById("montoCredito").value),
+
+        tasa:
+            parseFloat(document.getElementById("tasaInteres").value),
+
+        plazo:
+            parseFloat(document.getElementById("plazoCredito").value),
+
+        cuota: cuota
+
+    };
+
+    creditos.push(credito);
+
+    pintarCreditos(creditos);
+}
+
+function eliminarCredito(indice){
+
+    creditos.splice(indice, 1);
+
+    encontrados.splice(indice, 1);
+
+    pintarCreditos(creditos);
 }
