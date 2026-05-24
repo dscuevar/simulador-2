@@ -35,6 +35,10 @@ let creditos = [
 
 let encontrados = [];
 
+let VIP = [];
+
+let montoMax = 0;
+
 function mostrarSeccion(idSeccion){
 
     document.getElementById("parametros")
@@ -47,6 +51,9 @@ function mostrarSeccion(idSeccion){
         .classList.remove("activa");
 
     document.getElementById("historial")
+        .classList.remove("activa");
+
+    document.getElementById("acercaDe")
         .classList.remove("activa");
 
     document.getElementById(idSeccion)
@@ -70,6 +77,17 @@ guardarTasa = function (){
 
 }
 
+guardarMonto = function (){
+  montoMax = recuperarInt("montoMax")  
+  if (montoMax > 0){
+    alert("✔ Si es válido, monto configurado en "+ montoMax)
+  } else {
+  alert("El monto debe ser mayor a 0 USD")
+  }
+
+}
+
+
 
 function agregarCliente() {
 
@@ -78,6 +96,8 @@ function agregarCliente() {
     let apellido = document.getElementById("txtApellido").value;
     let ingresos = document.getElementById("ingresos").value;
     let egresos = document.getElementById("egresos").value;
+    let telefono = document.getElementById("telefono").value;
+
 
     let tabla = document.getElementById("tablaClientes");
 
@@ -90,6 +110,7 @@ function agregarCliente() {
             <td>${apellido}</td>
             <td>${ingresos}</td>
             <td>${egresos}</td>
+            <td>${telefono}</td>
 
             <td>
                 <button class="button" onclick="actualizar(this)">
@@ -114,6 +135,8 @@ function limpiar(){
     document.getElementById("txtApellido").value = "";
     document.getElementById("ingresos").value = "";
     document.getElementById("egresos").value = "";
+    document.getElementById("telefono").value = "";
+
 }
 
 function buscarCliente(){
@@ -157,6 +180,7 @@ function actualizar(boton) {
     dato3 = fila.children[2].textContent;
     dato4 = fila.children[3].textContent;
     dato5 = fila.children[4].textContent;
+    dato6 = fila.children[5].textContent;
 
 
 
@@ -166,6 +190,8 @@ function actualizar(boton) {
     document.getElementById("txtApellido").value = dato3;
     document.getElementById("ingresos").value = dato4;
     document.getElementById("egresos").value = dato5;
+    document.getElementById("telefono").value = dato6;
+
 
 eliminarFila(boton)
 }
@@ -245,6 +271,8 @@ function calcularCredito() {
     let plazo = parseFloat(document.getElementById("plazoCredito").value);
     let tasa = parseFloat(document.getElementById("tasaInteres").value);
 
+    if (monto <= montoMax){
+
     // Calcular disponible
     let disponible = calcularDisponible(ingresos, egresos);
 
@@ -262,6 +290,10 @@ function calcularCredito() {
     // Cuota
     let cuota = calcularCuotaMensual(total, plazo);
     document.getElementById("cuota").innerText = 'Cuota mensual: '+ cuota.toFixed(2);    
+
+    } else {
+        alert("Monto superior al disponible")
+    }
 
 
 }
@@ -381,6 +413,8 @@ function pintarCreditos(arreglo){
 }
 
 
+
+
 function buscarCreditos(cedula){
 
     let encontrados = [];
@@ -405,6 +439,29 @@ function buscarCreditosCliente(){
         buscarCreditos(cedula);
 
     pintarCreditos(encontrados);
+}
+
+function buscarCreditosVIP(){
+
+    let VIP =
+        buscarVIP();
+
+    pintarCreditos(VIP);
+}
+
+function buscarVIP(monto){
+
+    let VIP = [];
+
+    for(let i = 0; i < creditos.length; i++){
+
+        if(creditos[i].monto >= 5000){
+
+            VIP.push(creditos[i]);
+        }
+    }
+
+    return VIP;
 }
 
 

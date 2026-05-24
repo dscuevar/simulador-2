@@ -28,6 +28,9 @@
         <button onclick="mostrarSeccion('historial')">
             Historial Créditos
         </button> 
+        <button onclick="mostrarSeccion('acercaDe')">
+            Acerca De
+        </button> 
 
 
       </nav>
@@ -43,6 +46,16 @@
     <button onclick="guardarTasa()">Guardar tasa</button>
 
     <p id="mensajeTasa"></p>
+
+    <label>Monto Máximo:</label>
+    <input type="number" id="montoMax" value="0">
+    <span>USD</span>
+
+    <br>
+    <button onclick="guardarMonto()">Guardar monto</button>
+
+    <p id="mensajeMonto"></p>
+
   </section>
 
   <section id="clientes">
@@ -54,6 +67,8 @@
     <input type="text" placeholder="Apellido" id="txtApellido">
     <input type="number" placeholder="Ingresos" id="ingresos">
     <input type="number" placeholder="Egresos" id="egresos">
+    <input type="number" placeholder="Teléfono" id="telefono">
+
 
     <br>
     <button onclick="guardarCliente();" >Guardar cliente</button>
@@ -67,6 +82,7 @@
           <th>Apellido</th>
           <th>Ingresos</th>
           <th>Egresos</th>
+          <th>Teléfono</th>
           <th>Acciones</th>
         </tr>
       </thead>
@@ -77,6 +93,7 @@
             <td>Pérez</td>
             <td>1200</td>
             <td>500</td>
+            <td>0987958958</td>
             <td>
               <button onclick="actualizar(this);">Actualizar</button>
               <button onclick="eliminarFila(this)">Eliminar</button>
@@ -87,7 +104,8 @@
             <td>María</td>
             <td>Gómez</td>
             <td>1500</td>
-            <td>600</td>
+            <td>600</td>            
+            <td>0987956542</td>
             <td>
               <button class="button" onclick="actualizar(this)">Actualizar</button>
               <button onclick="eliminarFila(this)">Eliminar</button>
@@ -99,6 +117,7 @@
             <td>Ramírez</td>
             <td>900</td>
             <td>350</td>
+            <td>0987957894</td>
             <td>
               <button class="button" onclick="actualizar(this)">Actualizar</button>
               <button onclick="eliminarFila(this)">Eliminar</button>
@@ -149,6 +168,8 @@
     <input type="text" id="buscarCedulaListado" >
     <button onclick="buscarCreditosCliente()">Buscar</button>
     <button onclick="pintarCreditos(creditos)">Ver todos</button>
+    <button onclick="buscarCreditosVIP()">Ver Créditos VIP</button>
+
 
     <table>
       <thead>
@@ -195,6 +216,18 @@
           </tr>
       </tbody>
     </table>
+  </section>
+
+  <section id="acercaDe">
+    <h2>Acerca del desarrollador del sistema.</h2>
+
+    <p>Daniel Cueva</p>
+    <p>Desarrollo de Software</p>
+    <p>Sigue nuestras redes: @desarrolloWebPersonalizado</p>
+    <p>"El secreto de salir adelante es empezar. No tienes que ser grande para empezar, pero tienes que empezar para ser grande."</p>
+    <p>Desarrollo Web Personalizado. Es una empresa que ha incursionado en la creación de sitios web y programas a medida para cada uno de tus requerimientos.</p>
+    <img src="logo.png" class="logo">
+
   </section>
 
 <script src="simulador_completo.js"></script>
