@@ -1,44 +1,43 @@
-  <!DOCTYPE html>
-  <html lang="es">
-  <head>
-    <meta charset="UTF-8">
-    <title>Sistema de Créditos</title>
-    <link rel="stylesheet" href="simulador_completo.css">
+<!DOCTYPE html>
+<html lang="es">
 
-  </head>
-  <body>
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Créditos</title>
+  <link rel="stylesheet" href="simulador_completo.css">
 
-    <header>
-      <h1>Sistema Básico de Créditos</h1>
-    </header>
+</head>
 
-      <nav id="botones">
-        <button onclick="mostrarSeccion('parametros')">
-            Parámetros
-        </button>
+<body>
 
-        <button onclick="mostrarSeccion('clientes')">
-            Clientes
-        </button>
+  <header>
+    <h1>Sistema Básico de Créditos</h1>
+  </header>
 
-        <button onclick="mostrarSeccion('credito')">
-            Solicitar Crédito
-        </button>
+  <nav id="botones">
+    <button onclick="mostrarSeccion('parametros')">
+      Parámetros
+    </button>
 
-        <button onclick="mostrarSeccion('historial')">
-            Historial Créditos
-        </button> 
-        <button onclick="mostrarSeccion('acercaDe')">
-            Acerca De
-        </button> 
-        <button>
-            boton 1
-        </button>        
-        <button>
-           boton 2
-        </button>
+    <button onclick="mostrarSeccion('clientes')">
+      Clientes
+    </button>
 
-      </nav>
+    <button onclick="mostrarSeccion('credito')">
+      Solicitar Crédito
+    </button>
+
+    <button onclick="mostrarSeccion('historial')">
+      Historial Créditos
+    </button>
+    <button onclick="mostrarSeccion('acercaDe')">
+      Acerca De
+    </button>
+    <button >
+      Hola mundo
+    </button>
+
+  </nav>
 
   <section id="parametros">
     <h2>Configurar Parámetros</h2>
@@ -76,8 +75,8 @@
 
 
     <br>
-    <button onclick="guardarCliente();" >Guardar cliente</button>
-    <button onclick="limpiar();" >Limpiar</button>
+    <button onclick="guardarCliente();">Guardar cliente</button>
+    <button onclick="limpiar();">Limpiar</button>
 
     <table>
       <thead>
@@ -93,41 +92,41 @@
       </thead>
       <tbody id="tablaClientes">
         <tr>
-            <td>1712345678</td>
-            <td>Juan</td>
-            <td>Pérez</td>
-            <td>1200</td>
-            <td>500</td>
-            <td>0987958958</td>
-            <td>
-              <button onclick="actualizar(this);">Actualizar</button>
-              <button onclick="eliminarFila(this)">Eliminar</button>
-            </td>
-          </tr>
-          <tr>
-            <td>1723456789</td>
-            <td>María</td>
-            <td>Gómez</td>
-            <td>1500</td>
-            <td>600</td>            
-            <td>0987956542</td>
-            <td>
-              <button class="button" onclick="actualizar(this)">Actualizar</button>
-              <button onclick="eliminarFila(this)">Eliminar</button>
-            </td>
-          </tr>
-          <tr>
-            <td>1734567890</td>
-            <td>Carlos</td>
-            <td>Ramírez</td>
-            <td>900</td>
-            <td>350</td>
-            <td>0987957894</td>
-            <td>
-              <button class="button" onclick="actualizar(this)">Actualizar</button>
-              <button onclick="eliminarFila(this)">Eliminar</button>
-            </td>
-          </tr>
+          <td>1712345678</td>
+          <td>Juan</td>
+          <td>Pérez</td>
+          <td>1200</td>
+          <td>500</td>
+          <td>0987958958</td>
+          <td>
+            <button onclick="actualizar(this);">Actualizar</button>
+            <button onclick="eliminarFila(this)">Eliminar</button>
+          </td>
+        </tr>
+        <tr>
+          <td>1723456789</td>
+          <td>María</td>
+          <td>Gómez</td>
+          <td>1500</td>
+          <td>600</td>
+          <td>0987956542</td>
+          <td>
+            <button class="button" onclick="actualizar(this)">Actualizar</button>
+            <button onclick="eliminarFila(this)">Eliminar</button>
+          </td>
+        </tr>
+        <tr>
+          <td>1734567890</td>
+          <td>Carlos</td>
+          <td>Ramírez</td>
+          <td>900</td>
+          <td>350</td>
+          <td>0987957894</td>
+          <td>
+            <button class="button" onclick="actualizar(this)">Actualizar</button>
+            <button onclick="eliminarFila(this)">Eliminar</button>
+          </td>
+        </tr>
       </tbody>
     </table>
   </section>
@@ -135,42 +134,42 @@
   <section id="credito">
     <h2>Solicitar Crédito</h2>
 
-  <input type="text" id="buscarCedulaCredito">
-  <button onclick="buscarClienteCredito()">Buscar cliente</button>
+    <input type="text" id="buscarCedulaCredito">
+    <button onclick="buscarClienteCredito()">Buscar cliente</button>
 
-  <div id="datosClienteCredito" class="card"></div>
+    <div id="datosClienteCredito" class="card"></div>
 
-  <input type="number" id="montoCredito" placeholder="Monto solicitado">
-  <input type="number" id="plazoCredito" placeholder="Años Plazo">
+    <input type="number" id="montoCredito" placeholder="Monto solicitado">
+    <input type="number" id="plazoCredito" placeholder="Años Plazo">
 
-  <br>
+    <br>
 
-  <button onclick="calcularCredito()">Calcular crédito</button>
+    <button onclick="calcularCredito()">Calcular crédito</button>
 
-  <div id="resultadoCredito"> 
-  <p id="capacidad">Capacidad de pago:</p>
-  <p id="total">Total a pagar:</p>
-  <p id="cuota">Cuota mensual:</p>
-  </div>
+    <div id="resultadoCredito">
+      <p id="capacidad">Capacidad de pago:</p>
+      <p id="total">Total a pagar:</p>
+      <p id="cuota">Cuota mensual:</p>
+    </div>
 
-  <div>
-  <button id="btnSolicitarCredito" onclick="aprobar()">
-    Solicitar crédito
-  </button>
-    <p id="resultado">Resultado del crédito:</p>
-  </div>
-  <div id="botonesAsignar">
-  </div>
+    <div>
+      <button id="btnSolicitarCredito" onclick="aprobar()">
+        Solicitar crédito
+      </button>
+      <p id="resultado">Resultado del crédito:</p>
+    </div>
+    <div id="botonesAsignar">
+    </div>
 
 
   </section>
 
-  
+
 
   <section id="historial">
     <h2>Créditos Registrados</h2>
 
-    <input type="text" id="buscarCedulaListado" >
+    <input type="text" id="buscarCedulaListado">
     <button onclick="buscarCreditosCliente()">Buscar</button>
     <button onclick="pintarCreditos(creditos)">Ver todos</button>
     <button onclick="buscarCreditosVIP()">Ver Créditos VIP</button>
@@ -190,35 +189,35 @@
       </thead>
       <tbody id="tablaCreditos">
         <tr>
-            <td>1712345678</td>
-            <td>Juan</td>
-            <td>Pérez</td>
-            <td>3000</td>
-            <td>15%</td>
-            <td>12 meses</td>
-            <td>287.50</td>
-            <td><button>Eliminar</button></td>
-          </tr>
-          <tr>
-            <td>1723456789</td>
-            <td>María</td>
-            <td>Gómez</td>
-            <td>5000</td>
-            <td>14%</td>
-            <td>24 meses</td>
-            <td>237.50</td>
-            <td><button>Eliminar</button></td>
-          </tr>
-          <tr>
-            <td>1734567890</td>
-            <td>Carlos</td>
-            <td>Ramírez</td>
-            <td>1500</td>
-            <td>16%</td>
-            <td>6 meses</td>
-            <td>290.00</td>
-            <td><button>Eliminar</button></td>
-          </tr>
+          <td>1712345678</td>
+          <td>Juan</td>
+          <td>Pérez</td>
+          <td>3000</td>
+          <td>15%</td>
+          <td>12 meses</td>
+          <td>287.50</td>
+          <td><button>Eliminar</button></td>
+        </tr>
+        <tr>
+          <td>1723456789</td>
+          <td>María</td>
+          <td>Gómez</td>
+          <td>5000</td>
+          <td>14%</td>
+          <td>24 meses</td>
+          <td>237.50</td>
+          <td><button>Eliminar</button></td>
+        </tr>
+        <tr>
+          <td>1734567890</td>
+          <td>Carlos</td>
+          <td>Ramírez</td>
+          <td>1500</td>
+          <td>16%</td>
+          <td>6 meses</td>
+          <td>290.00</td>
+          <td><button>Eliminar</button></td>
+        </tr>
       </tbody>
     </table>
   </section>
@@ -229,16 +228,19 @@
     <p>Daniel Cueva</p>
     <p>Desarrollo de Software</p>
     <p>Sigue nuestras redes: @desarrolloWebPersonalizado</p>
-    <p>"El secreto de salir adelante es empezar. No tienes que ser grande para empezar, pero tienes que empezar para ser grande."</p>
-    <p>Desarrollo Web Personalizado. Es una empresa que ha incursionado en la creación de sitios web y programas a medida para cada uno de tus requerimientos.</p>
+    <p>"El secreto de salir adelante es empezar. No tienes que ser grande para empezar, pero tienes que empezar para ser
+      grande."</p>
+    <p>Desarrollo Web Personalizado. Es una empresa que ha incursionado en la creación de sitios web y programas a
+      medida para cada uno de tus requerimientos.</p>
     <img src="logo.png" class="logo">
 
   </section>
 
-<script src="simulador_completo.js"></script>
-<script src="utilitarios.js"></script>
-<script src="funciones.js"></script>
+  <script src="simulador_completo.js"></script>
+  <script src="utilitarios.js"></script>
+  <script src="funciones.js"></script>
 
 
 </body>
-  </html>
+
+</html>
